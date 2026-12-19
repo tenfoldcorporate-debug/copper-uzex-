@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медь катодная — UZEX</title>
+<meta name="description" content="Цены на катодную медь на Узбекской товарно-сырьевой бирже (UZEX): сделки по дням и недельные котировки. Cathode copper prices on UZEX.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100c);--panel:light-dark(#fbf6f2,#211812);--ink:light-dark(#1d1410,#f6ece4);--mut:light-dark(#6f5f55,#bba99c);--line:light-dark(#eadfd6,#3a2c23);--cu:#c2410c;--cu2:light-dark(#9a3412,#fb923c);--up:light-dark(#15803d,#4ade80);--dn:light-dark(#b91c1c,#f87171)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--cu);color:#fff}
+.top .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-block:12px}
+.brand{font-weight:600;letter-spacing:.01em}
+.lang{display:flex;gap:4px}
+.lang button{font:inherit;font-size:14px;min-height:36px;min-width:44px;padding:4px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--cu)}
+.lang button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+<div class="top"><div class="w">
+<span class="brand">UZEX · Cu</span>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button>
+</div>
+</div></div>
+
+<style>
+.hero{background:var(--panel);border-bottom:1px solid var(--line)}
+.hero .w{padding-block:28px 30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.lead{margin:0;color:var(--mut);max-width:60ch}
+.big{font-size:clamp(34px,6vw,56px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--cu2)}
+.big small{font-size:18px;font-weight:500;color:var(--mut)}
+.sub{color:var(--mut);margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1 data-t="title">Медь катодная на бирже UZEX</h1>
+<p class="lead" data-t="lead">Цены сделок и недельные котировки Узбекской республиканской товарно-сырьевой биржи. Обновляется каждый вечер.</p>
+</div>
+<div>
+<div class="sub" data-t="lastday">Последний день сделок</div>
+<div class="big"><span id="h-price">—</span> <small data-t="uzs_t">сум/т</small></div>
+<div class="sub"><span id="h-date">—</span> · <span id="h-qty">—</span> <span data-t="t">т</span></div>
+</div>
+</div></header>
+
+<style>
+main .w{padding-block:26px 40px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card .k{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0 4px;line-height:1.1}
+.card .l,.card .s{color:var(--mut);font-size:14px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+h2{font-size:20px;margin:0 0 12px}
+section.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:22px}
+</style>
+<main><div class="w">
+<div class="cards">
+<div class="card"><div class="l" data-t="c_kg">За килограмм, сум</div><div class="k" id="c-kg">—</div><div class="s" data-t="c_kg_s">средневзвешенная за день</div></div>
+<div class="card"><div class="l" data-t="c_usd">USD за тонну</div><div class="k" id="c-usd">—</div><div class="s"><span data-t="cbu">курс ЦБ РУз</span> <span id="c-usdr">—</span></div></div>
+<div class="card"><div class="l" data-t="c_cny">CNY за тонну</div><div class="k" id="c-cny">—</div><div class="s"><span data-t="cbu">курс ЦБ РУз</span> <span id="c-cnyr">—</span></div></div>
+<div class="card"><div class="l" data-t="c_week">Недельная котировка UZEX, сум/т</div><div class="k" id="c-week">—</div><div class="s"><span id="c-wper">—</span> · <span id="c-wchg">—</span></div></div>
+</div>
+
+<style>
+.chart{position:relative;min-height:240px}
+.chart svg{display:block;width:100%}
+.chart text{fill:var(--mut);font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:14px;margin:0}
+</style>
+<section class="box">
+<h2 data-t="h_chart">Средняя цена сделок по дням, сум за тонну</h2>
+<p class="note" id="few" hidden data-t="few">График появится, когда наберётся хотя бы два дня со сделками.</p>
+<div class="chart" id="chart"></div>
+</section>
+
+<style>
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:end;white-space:nowrap}
+th:first-child,td:first-child{text-align:start}
+th{color:var(--mut);font-weight:600;font-size:13px}
+</style>
+<section class="box">
+<h2 data-t="h_deals">Сделки по катодной меди</h2>
+<div class="tw"><table>
+<thead><tr><th data-t="th_date">Дата</th><th data-t="th_con">Контракт №</th><th data-t="th_qty">Объём, т</th><th data-t="th_sum">Сумма сделки, сум</th><th data-t="th_pt">Сум/т</th><th data-t="th_usd">USD/т</th></tr></thead>
+<tbody id="t-deals"><tr><td colspan="6">—</td></tr></tbody>
+</table></div>
+</section>
+
+<section class="box">
+<h2 data-t="h_weeks">Недельные котировки UZEX</h2>
+<div class="tw"><table>
+<thead><tr><th data-t="th_week">Неделя</th><th data-t="th_pt">Сум/т</th><th data-t="th_chg">К прошлой, сум</th></tr></thead>
+<tbody id="t-weeks"><tr><td colspan="3">—</td></tr></tbody>
+</table></div>
+</section>
+
+<p class="note" data-t="src">Источник: открытые данные UZEX — реестр заключённых сделок (uzex.uz/Trade/List, товар «Медь катодная») и недельные котировки (uzex.uz/WeeklyQuotes, «Мis katodi»). Цена за тонну = сумма сделки ÷ объём. Пересчёт в USD и CNY — по официальному курсу ЦБ Узбекистана на дату сделки или ближайшую раньше.</p>
+<p class="note" style="margin-top:6px"><span data-t="checked">Последняя проверка данных:</span> <span id="checked">—</span></p>
+</div></main>
+
+<script>
+{
+const T = {
+  ru: {title:'Медь катодная на бирже UZEX', lead:'Цены сделок и недельные котировки Узбекской республиканской товарно-сырьевой биржи. Обновляется каждый вечер.', lastday:'Последний день сделок', uzs_t:'сум/т', t:'т',
+    c_kg:'За килограмм, сум', c_kg_s:'средневзвешенная за день', c_usd:'USD за тонну', c_cny:'CNY за тонну', cbu:'курс ЦБ РУз', c_week:'Недельная котировка UZEX, сум/т',
+    h_chart:'Средняя цена сделок по дням, сум за тонну', few:'График появится, когда наберётся хотя бы два дня со сделками.', h_deals:'Сделки по катодной меди',
+    th_date:'Дата', th_con:'Контракт №', th_qty:'Объём, т', th_sum:'Сумма сделки, сум', th_pt:'Сум/т', th_usd:'USD/т', h_weeks:'Недельные котировки UZEX', th_week:'Неделя', th_chg:'К прошлой, сум',
+    src:'Источник: открытые данные UZEX — реестр заключённых сделок (uzex.uz/Trade/List, товар «Медь катодная») и недельные котировки (uzex.uz/WeeklyQuotes, «Мis katodi»). Цена за тонну = сумма сделки ÷ объём. Пересчёт в USD и CNY — по официальному курсу ЦБ Узбекистана на дату сделки или ближайшую раньше.',
+    checked:'Последняя проверка данных:', deals:'сделок:', mln:'млн', err:'Не удалось загрузить данные.'},
+  en: {title:'Cathode copper on UZEX', lead:'Deal prices and weekly quotes of the Uzbek Republican Commodity Exchange. Updated every evening.', lastday:'Latest trading day', uzs_t:'UZS/t', t:'t',
+    c_kg:'Per kilogram, UZS', c_kg_s:'daily weighted average', c_usd:'USD per tonne', c_cny:'CNY per tonne', cbu:'Central Bank rate', c_week:'UZEX weekly quote, UZS/t',
+    h_chart:'Average deal price by day, UZS per tonne', few:'The chart appears once there are at least two days with deals.', h_deals:'Cathode copper deals',
+    th_date:'Date', th_con:'Contract No.', th_qty:'Volume, t', th_sum:'Deal amount, UZS', th_pt:'UZS/t', th_usd:'USD/t', h_weeks:'UZEX weekly quotes', th_week:'Week', th_chg:'vs previous, UZS',
+    src:'Source: UZEX public data — register of concluded deals (uzex.uz/Trade/List, product “Медь катодная”) and weekly quotes (uzex.uz/WeeklyQuotes, “Мis katodi”). Price per tonne = deal amount ÷ volume. USD and CNY at the official Central Bank of Uzbekistan rate on the deal date or the nearest earlier date.',
+    checked:'Data last checked:', deals:'deals:', mln:'M', err:'Could not load data.'},
+  zh: {title:'乌兹别克斯坦商品交易所（UZEX）阴极铜价格', lead:'乌兹别克斯坦共和国商品原料交易所的成交价格和每周报价。每晚更新。', lastday:'最近交易日', uzs_t:'苏姆/吨', t:'吨',
+    c_kg:'每公斤，苏姆', c_kg_s:'当日加权平均', c_usd:'美元/吨', c_cny:'人民币/吨', cbu:'乌兹别克斯坦央行汇率', c_week:'UZEX 每周报价，苏姆/吨',
+    h_chart:'每日平均成交价，苏姆/吨', few:'至少有两个交易日的成交后将显示图表。', h_deals:'阴极铜成交记录',
+    th_date:'日期', th_con:'合同号', th_qty:'数量，吨', th_sum:'成交金额，苏姆', th_pt:'苏姆/吨', th_usd:'美元/吨', h_weeks:'UZEX 每周报价', th_week:'周', th_chg:'较上期，苏姆',
+    src:'来源：UZEX 公开数据——成交登记簿（uzex.uz/Trade/List，商品“Медь катодная”）和每周报价（uzex.uz/WeeklyQuotes，“Мis katodi”）。每吨价格 = 成交金额 ÷ 数量。美元和人民币按乌兹别克斯坦中央银行在成交日（或之前最近日期）的官方汇率换算。',
+    checked:'数据最后检查时间：', deals:'成交笔数：', mln:'百万', err:'无法加载数据。'}
+};
+let lang = 'ru';
+try { const s = localStorage.getItem('cu-lang'); if (T[s]) lang = s; else if (/^zh/i.test(navigator.language)) lang = 'zh'; else if (!/^(ru|uz)/i.test(navigator.language)) lang = 'en'; } catch (e) {}
+
+const nb = String.fromCharCode(160);
+const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString('ru-RU', {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/\s/g, nb);
+const sgn = (v, d = 0) => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : '') + fmt(v, d);
+const dmy = (s) => { const p = String(s).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : String(s); };
+const $ = (id) => document.getElementById(id);
+const set = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+
+let D = null;
+
+const rateFor = (rates, date, key) => {
+  const rs = rates.filter((r) => r[key] > 0).sort((a, b) => (a.date < b.date ? -1 : 1));
+  if (!rs.length) return null;
+  const b = rs.filter((r) => r.date <= date);
+  return b.length ? b[b.length - 1] : rs[0];
+};
+
+function compute(deals, weekly, rates) {
+  const dx = deals.filter((d) => d.qty_t > 0 && d.total_uzs > 0).map((d) => {
+    const p = d.total_uzs / d.qty_t, ru = rateFor(rates, d.date, 'usd_uzs');
+    return {...d, p, usd: ru ? p / ru.usd_uzs : null};
+  }).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : 1));
+  const byDay = new Map();
+  dx.forEach((d) => { const g = byDay.get(d.date) || {date: d.date, q: 0, s: 0, n: 0}; g.q += d.qty_t; g.s += d.total_uzs; g.n++; byDay.set(d.date, g); });
+  const daily = [...byDay.values()].sort((a, b) => (a.date < b.date ? -1 : 1)).map((g) => ({...g, p: g.s / g.q}));
+  const wk = weekly.slice().sort((a, b) => (a.week_start < b.week_start ? -1 : 1));
+  return {dx, daily, wk, rates};
+}
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach((e) => { const v = t[e.dataset.t]; if (v != null) e.textContent = v; });
+  document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  if (!D) return;
+  const {dx, daily, wk, rates} = D;
+  const last = daily[daily.length - 1];
+  if (last) {
+    set('h-price', fmt(last.p)); set('h-date', dmy(last.date) + ' · ' + t.deals + ' ' + last.n); set('h-qty', fmt(last.q, 1));
+    set('c-kg', fmt(last.p / 1000, 2));
+    const ru = rateFor(rates, last.date, 'usd_uzs'), rc = rateFor(rates, last.date, 'cny_uzs');
+    set('c-usd', ru ? fmt(last.p / ru.usd_uzs, 2) : '—'); set('c-usdr', ru ? fmt(ru.usd_uzs, 2) + ' (' + dmy(ru.date) + ')' : '—');
+    set('c-cny', rc ? fmt(last.p / rc.cny_uzs, 2) : '—'); set('c-cnyr', rc ? fmt(rc.cny_uzs, 2) + ' (' + dmy(rc.date) + ')' : '—');
+  }
+  const w = wk[wk.length - 1];
+  if (w) {
+    set('c-week', fmt(w.price_uzs_t)); set('c-wper', dmy(w.week_start).slice(0, 5) + '–' + dmy(w.week_end));
+    const c = $('c-wchg'); c.textContent = sgn(w.change_uzs_t); c.className = w.change_uzs_t > 0 ? 'up' : w.change_uzs_t < 0 ? 'dn' : '';
+  }
+  const td = $('t-deals'); td.replaceChildren();
+  dx.slice().reverse().forEach((d) => {
+    const tr = document.createElement('tr');
+    [dmy(d.date), d.contract, fmt(d.qty_t, 1), fmt(d.total_uzs, 2), fmt(d.p), d.usd == null ? '—' : fmt(d.usd, 2)].forEach((v) => { const c = document.createElement('td'); c.textContent = v; tr.append(c); });
+    td.append(tr);
+  });
+  if (!dx.length) td.innerHTML = '<tr><td colspan="6">—</td></tr>';
+  const tw = $('t-weeks'); tw.replaceChildren();
+  wk.slice().reverse().forEach((r) => {
+    const tr = document.createElement('tr');
+    [dmy(r.week_start).slice(0, 5) + '–' + dmy(r.week_end), fmt(r.price_uzs_t, 2), sgn(r.change_uzs_t, 2)].forEach((v, k) => {
+      const c = document.createElement('td'); c.textContent = v; if (k === 2 && r.change_uzs_t) c.className = r.change_uzs_t > 0 ? 'up' : 'dn'; tr.append(c);
+    });
+    tw.append(tr);
+  });
+  if (!wk.length) tw.innerHTML = '<tr><td colspan="3">—</td></tr>';
+  drawChart();
+}
+
+function drawChart() {
+  const el = $('chart'), daily = D ? D.daily : [], t = T[lang];
+  const few = daily.length < 2;
+  $('few').hidden = !few; el.hidden = few; el.replaceChildren();
+  if (few) return;
+  const W = el.clientWidth || 600, H = 240, m = {t: 14, r: 14, b: 28, l: 64};
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).append(e); return e; };
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', t.h_chart); el.append(svg);
+  const ts = daily.map((d) => Date.parse(d.date + 'T00:00:00Z')), vs = daily.map((d) => d.p);
+  const x0 = Math.min(...ts), x1 = Math.max(...ts); let y0 = Math.min(...vs), y1 = Math.max(...vs);
+  const pad = (y1 - y0) * 0.15 || y0 * 0.02; y0 -= pad; y1 += pad;
+  const X = (v) => m.l + (x1 === x0 ? 0.5 : (v - x0) / (x1 - x0)) * (W - m.l - m.r);
+  const Y = (v) => H - m.b - ((v - y0) / (y1 - y0)) * (H - m.t - m.b);
+  for (let i = 0; i <= 4; i++) {
+    const v = y0 + ((y1 - y0) * i) / 4, y = Y(v);
+    mk('line', {x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: 'currentColor', 'stroke-opacity': '.12'});
+    const tx = mk('text', {x: m.l - 8, y: y + 4, 'text-anchor': 'end'}); tx.textContent = fmt(v / 1e6, 1) + ' ' + t.mln;
+  }
+  const nx = Math.max(2, Math.min(daily.length, Math.floor((W - m.l) / 70)));
+  const step = Math.max(1, Math.ceil(daily.length / nx));
+  daily.forEach((d, i) => { if (i % step && i !== daily.length - 1) return; const tx = mk('text', {x: X(ts[i]), y: H - 8, 'text-anchor': 'middle'}); tx.textContent = dmy(d.date).slice(0, 5); });
+  mk('polyline', {points: daily.map((d, i) => X(ts[i]) + ',' + Y(d.p)).join(' '), fill: 'none', stroke: '#c2410c', 'stroke-width': '2.5'});
+  daily.forEach((d, i) => mk('circle', {cx: X(ts[i]), cy: Y(d.p), r: daily.length > 60 ? 0 : 3.5, fill: '#c2410c'}));
+  const hl = mk('circle', {r: 6, fill: '#c2410c', stroke: 'white', 'stroke-width': 2, visibility: 'hidden'});
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+  const ov = mk('rect', {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent'});
+  ov.addEventListener('pointermove', (ev) => {
+    const r = svg.getBoundingClientRect(), px = ev.clientX - r.left;
+    let bi = 0, bd = Infinity; ts.forEach((v, i) => { const dd = Math.abs(X(v) - px); if (dd < bd) { bd = dd; bi = i; } });
+    const d = daily[bi]; hl.setAttribute('cx', X(ts[bi])); hl.setAttribute('cy', Y(d.p)); hl.setAttribute('visibility', 'visible');
+    tip.textContent = dmy(d.date) + ' · ' + fmt(d.p) + ' ' + t.uzs_t + ' · ' + fmt(d.q, 1) + ' ' + t.t; tip.hidden = false;
+    const w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - w, X(ts[bi]) - w / 2)) + 'px'; tip.style.top = Math.max(0, Y(d.p) - 44) + 'px';
+  });
+  ov.addEventListener('pointerleave', () => { tip.hidden = true; hl.setAttribute('visibility', 'hidden'); });
+}
+
+document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => {
+  lang = b.dataset.l; try { localStorage.setItem('cu-lang', lang); } catch (e) {} render();
+}));
+let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(drawChart, 100); }).observe(document.body);
+
+const v = Date.now();
+const get = (f) => fetch('data/' + f + '?v=' + v).then((r) => (r.ok ? r.json() : []));
+render();
+Promise.all([get('deals.json'), get('weekly.json'), get('rates.json'), get('updated.json').catch(() => ({}))])
+  .then(([deals, weekly, rates, up]) => {
+    D = compute(deals || [], weekly || [], rates || []);
+    if (up && up.checked_at) set('checked', new Date(up.checked_at).toLocaleString(lang === 'zh' ? 'zh-CN' : lang, {timeZone: 'Asia/Tashkent'}) + ' (Tashkent)');
+    render();
+  })
+  .catch(() => { set('h-price', '—'); const n = $('few'); n.hidden = false; n.textContent = T[lang].err; });
+}
+</script>
+</body>
+</html>
