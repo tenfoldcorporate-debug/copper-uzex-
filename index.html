@@ -38,7 +38,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system
 h1{font-size:clamp(30px,5.4vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
 .lead{margin:0;color:var(--mut);max-width:60ch}
 .big{font-size:clamp(34px,6vw,56px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--cu2)}
-.big small{font-size:18px;font-weight:500;color:var(--mut)}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.big small{font-size:18px;font-weight:500;color:var(--mut);white-space:nowrap}
 .sub{color:var(--mut);margin-top:8px;font-variant-numeric:tabular-nums}
 </style>
 <header class="hero"><div class="w">
@@ -48,7 +49,7 @@ h1{font-size:clamp(30px,5.4vw,50px);line-height:1.05;margin:0 0 10px;font-weight
 </div>
 <div>
 <div class="sub" data-t="lastday">Последний день сделок</div>
-<div class="big"><span id="h-price">—</span> <small data-t="uzs_t">сум/т</small></div>
+<div class="big"><span id="h-price">—</span> <small data-t="uzs_t">сум/т с НДС</small></div>
 <div class="sub"><span id="h-date">—</span> · <span id="h-qty">—</span> <span data-t="t">т</span></div>
 </div>
 </div></header>
@@ -94,7 +95,7 @@ th{color:var(--mut);font-weight:600;font-size:13px}
 <section class="box">
 <h2 data-t="h_deals">Сделки по катодной меди</h2>
 <div class="tw"><table>
-<thead><tr><th data-t="th_date">Дата</th><th data-t="th_con">Контракт №</th><th data-t="th_qty">Объём, т</th><th data-t="th_sum">Сумма сделки, сум</th><th data-t="th_pt">Сум/т</th><th data-t="th_usd">USD/т</th></tr></thead>
+<thead><tr><th data-t="th_date">Дата</th><th data-t="th_con">Контракт №</th><th data-t="th_qty">Объём, т</th><th data-t="th_sum">Сумма сделки, сум</th><th data-t="th_pt">Сум/т с НДС</th><th data-t="th_usd">USD/т с НДС</th></tr></thead>
 <tbody id="t-deals"><tr><td colspan="6">—</td></tr></tbody>
 </table></div>
 </section>
@@ -114,22 +115,22 @@ th{color:var(--mut);font-weight:600;font-size:13px}
 <script>
 {
 const T = {
-  ru: {title:'Медь катодная на бирже UZEX', lead:'Цены сделок и недельные котировки Узбекской республиканской товарно-сырьевой биржи. Обновляется каждый вечер.', lastday:'Последний день сделок', uzs_t:'сум/т', t:'т',
-    c_kg:'За килограмм, сум', c_kg_s:'средневзвешенная за день', c_usd:'USD за тонну', c_cny:'CNY за тонну', cbu:'курс ЦБ РУз', c_week:'Недельная котировка UZEX, сум/т',
-    h_chart:'Средняя цена сделок по дням, сум за тонну', few:'График появится, когда наберётся хотя бы два дня со сделками.', h_deals:'Сделки по катодной меди',
-    th_date:'Дата', th_con:'Контракт №', th_qty:'Объём, т', th_sum:'Сумма сделки, сум', th_pt:'Сум/т', th_usd:'USD/т', h_weeks:'Недельные котировки UZEX', th_week:'Неделя', th_chg:'К прошлой, сум',
+  ru: {title:'Медь катодная на бирже UZEX', lead:'Цены сделок и недельные котировки Узбекской республиканской товарно-сырьевой биржи. Обновляется каждый вечер.', lastday:'Последний день сделок', uzs_t:'сум/т с НДС', t:'т',
+    c_kg:'За килограмм, сум с НДС', c_kg_s:'средневзвешенная за день', c_usd:'USD за тонну с НДС', c_cny:'CNY за тонну с НДС', cbu:'курс ЦБ РУз', c_week:'Недельная котировка UZEX, сум/т с НДС',
+    h_chart:'Средняя цена сделок по дням, сум за тонну с НДС', few:'График появится, когда наберётся хотя бы два дня со сделками.', h_deals:'Сделки по катодной меди',
+    th_date:'Дата', th_con:'Контракт №', th_qty:'Объём, т', th_sum:'Сумма сделки, сум', th_pt:'Сум/т с НДС', th_usd:'USD/т с НДС', h_weeks:'Недельные котировки UZEX', th_week:'Неделя', th_chg:'К прошлой, сум',
     src:'Источник: открытые данные UZEX — реестр заключённых сделок (uzex.uz/Trade/List, товар «Медь катодная») и недельные котировки (uzex.uz/WeeklyQuotes, «Мis katodi»). Цена за тонну = сумма сделки ÷ объём. Пересчёт в USD и CNY — по официальному курсу ЦБ Узбекистана на дату сделки или ближайшую раньше.',
     checked:'Последняя проверка данных:', deals:'сделок:', mln:'млн', err:'Не удалось загрузить данные.'},
-  en: {title:'Cathode copper on UZEX', lead:'Deal prices and weekly quotes of the Uzbek Republican Commodity Exchange. Updated every evening.', lastday:'Latest trading day', uzs_t:'UZS/t', t:'t',
-    c_kg:'Per kilogram, UZS', c_kg_s:'daily weighted average', c_usd:'USD per tonne', c_cny:'CNY per tonne', cbu:'Central Bank rate', c_week:'UZEX weekly quote, UZS/t',
-    h_chart:'Average deal price by day, UZS per tonne', few:'The chart appears once there are at least two days with deals.', h_deals:'Cathode copper deals',
-    th_date:'Date', th_con:'Contract No.', th_qty:'Volume, t', th_sum:'Deal amount, UZS', th_pt:'UZS/t', th_usd:'USD/t', h_weeks:'UZEX weekly quotes', th_week:'Week', th_chg:'vs previous, UZS',
+  en: {title:'Cathode copper on UZEX', lead:'Deal prices and weekly quotes of the Uzbek Republican Commodity Exchange. Updated every evening.', lastday:'Latest trading day', uzs_t:'UZS/t incl. VAT', t:'t',
+    c_kg:'Per kilogram, UZS incl. VAT', c_kg_s:'daily weighted average', c_usd:'USD per tonne incl. VAT', c_cny:'CNY per tonne incl. VAT', cbu:'Central Bank rate', c_week:'UZEX weekly quote, UZS/t incl. VAT',
+    h_chart:'Average deal price by day, UZS per tonne incl. VAT', few:'The chart appears once there are at least two days with deals.', h_deals:'Cathode copper deals',
+    th_date:'Date', th_con:'Contract No.', th_qty:'Volume, t', th_sum:'Deal amount, UZS', th_pt:'UZS/t incl. VAT', th_usd:'USD/t incl. VAT', h_weeks:'UZEX weekly quotes', th_week:'Week', th_chg:'vs previous, UZS',
     src:'Source: UZEX public data — register of concluded deals (uzex.uz/Trade/List, product “Медь катодная”) and weekly quotes (uzex.uz/WeeklyQuotes, “Мis katodi”). Price per tonne = deal amount ÷ volume. USD and CNY at the official Central Bank of Uzbekistan rate on the deal date or the nearest earlier date.',
     checked:'Data last checked:', deals:'deals:', mln:'M', err:'Could not load data.'},
-  zh: {title:'乌兹别克斯坦商品交易所（UZEX）阴极铜价格', lead:'乌兹别克斯坦共和国商品原料交易所的成交价格和每周报价。每晚更新。', lastday:'最近交易日', uzs_t:'苏姆/吨', t:'吨',
-    c_kg:'每公斤，苏姆', c_kg_s:'当日加权平均', c_usd:'美元/吨', c_cny:'人民币/吨', cbu:'乌兹别克斯坦央行汇率', c_week:'UZEX 每周报价，苏姆/吨',
-    h_chart:'每日平均成交价，苏姆/吨', few:'至少有两个交易日的成交后将显示图表。', h_deals:'阴极铜成交记录',
-    th_date:'日期', th_con:'合同号', th_qty:'数量，吨', th_sum:'成交金额，苏姆', th_pt:'苏姆/吨', th_usd:'美元/吨', h_weeks:'UZEX 每周报价', th_week:'周', th_chg:'较上期，苏姆',
+  zh: {title:'乌兹别克斯坦商品交易所（UZEX）阴极铜价格', lead:'乌兹别克斯坦共和国商品原料交易所的成交价格和每周报价。每晚更新。', lastday:'最近交易日', uzs_t:'苏姆/吨（含增值税）', t:'吨',
+    c_kg:'每公斤，苏姆（含增值税）', c_kg_s:'当日加权平均', c_usd:'美元/吨（含增值税）', c_cny:'人民币/吨（含增值税）', cbu:'乌兹别克斯坦央行汇率', c_week:'UZEX 每周报价，苏姆/吨（含增值税）',
+    h_chart:'每日平均成交价，苏姆/吨（含增值税）', few:'至少有两个交易日的成交后将显示图表。', h_deals:'阴极铜成交记录',
+    th_date:'日期', th_con:'合同号', th_qty:'数量，吨', th_sum:'成交金额，苏姆', th_pt:'苏姆/吨（含增值税）', th_usd:'美元/吨（含增值税）', h_weeks:'UZEX 每周报价', th_week:'周', th_chg:'较上期，苏姆',
     src:'来源：UZEX 公开数据——成交登记簿（uzex.uz/Trade/List，商品“Медь катодная”）和每周报价（uzex.uz/WeeklyQuotes，“Мis katodi”）。每吨价格 = 成交金额 ÷ 数量。美元和人民币按乌兹别克斯坦中央银行在成交日（或之前最近日期）的官方汇率换算。',
     checked:'数据最后检查时间：', deals:'成交笔数：', mln:'百万', err:'无法加载数据。'}
 };
